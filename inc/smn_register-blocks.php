@@ -56,6 +56,54 @@ function smn_register_vista_giratoria_fields() {
     );
 }
 
+add_action( 'acf/include_fields', 'smn_register_feature_product_image_fields' );
+function smn_register_feature_product_image_fields() {
+    if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+        return;
+    }
+
+    $products = get_posts(
+        array(
+            'post_type'        => 'product',
+            'post_status'      => array( 'publish', 'future', 'draft', 'pending', 'private' ),
+            'posts_per_page'   => -1,
+            'orderby'          => 'title',
+            'order'            => 'ASC',
+            'suppress_filters' => true,
+        )
+    );
+    $fields = array();
+
+    foreach ( $products as $product ) {
+        $fields[] = array(
+            'key'           => 'field_smn_feature_product_image_' . $product->ID,
+            'label'         => get_the_title( $product ),
+            'name'          => 'feature_product_image_' . $product->ID,
+            'type'          => 'image',
+            'return_format' => 'id',
+            'preview_size'  => 'thumbnail',
+            'library'       => 'all',
+        );
+    }
+
+    acf_add_local_field_group(
+        array(
+            'key'      => 'group_smn_feature_product_images',
+            'title'    => 'Imágenes por producto',
+            'fields'   => $fields,
+            'location' => array(
+                array(
+                    array(
+                        'param'    => 'post_type',
+                        'operator' => '==',
+                        'value'    => 'feature',
+                    ),
+                ),
+            ),
+        )
+    );
+}
+
 /**
  * Register native custom blocks script
  */

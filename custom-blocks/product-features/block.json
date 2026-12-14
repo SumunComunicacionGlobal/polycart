@@ -4,6 +4,7 @@
     "style": "file:./style.css",
     "category": "media",
     "icon": "appearance",
+    "usesContext": [ "postId", "postType" ],
     "acf": {
         "mode": "edit",
         "renderTemplate": "product-features.php"
