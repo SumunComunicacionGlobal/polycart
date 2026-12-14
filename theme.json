@@ -274,12 +274,12 @@
 				{
 					"name": "Outlined",
 					"slug": "outlined",
-					"shadow": "6px 6px 0px -3px rgb(255, 255, 255), 6px 6px var(--wp--preset--color--primary-100)"
+					"shadow": "6px 6px 0px -3px rgb(255, 255, 255), 6px 6px var(--wp--preset--color--primary)"
 				},
 				{
 					"name": "Crisp",
 					"slug": "crisp",
-					"shadow": "6px 6px 0px var(--wp--preset--color--primary-100)"
+					"shadow": "6px 6px 0px var(--wp--preset--color--primary)"
 				}
 			]
 		},
