@@ -19,7 +19,6 @@
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: var(--wp--custom--border-radius--05, 8px);
-    background-color: var(--wp--preset--color--background);
 }
 
 .product-image-gallery__slides,
@@ -47,7 +46,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .product-image-gallery__arrow {
