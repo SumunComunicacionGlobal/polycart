@@ -2,7 +2,7 @@
 
 .wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open {
     font-size: var(--wp--preset--font-size--small);
-    padding: 1rem;
+    padding: 1rem 1rem 1rem .25rem;
     display: flex;
     align-items: center;
     gap: .5rem;
@@ -25,6 +25,8 @@
 }
 
 .wpml-language-switcher-block .wpml-ls-dropdown ul.wp-block-navigation__submenu-container {
+    width: max-content !important;
+    height: auto !important;
     padding: .5rem !important;
     background-color: var(--wp--preset--color--background) !important;
     border: 1px solid var(--wp--preset--color--neutral-30) !important;
