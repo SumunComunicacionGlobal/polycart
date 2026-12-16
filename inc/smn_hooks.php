@@ -3,6 +3,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function smn_get_product_available_color_ids( $post_id ) {
+    $colores_ids = get_field( 'colores_disponibles', $post_id );
+
+    if ( ! empty( $colores_ids ) && is_array( $colores_ids ) ) {
+        return array_unique( array_map( static function ( $color ) {
+            return $color instanceof WP_Post ? $color->ID : $color;
+        }, $colores_ids ) );
+    }
+
+    $colores_ids = array();
+
+    while ( have_rows( 'colores', $post_id ) ) {
+        the_row();
+        $colores_ids_temp = get_sub_field( 'colores_valores' );
+
+        if ( is_array( $colores_ids_temp ) ) {
+            $colores_ids = array_merge( $colores_ids, $colores_ids_temp );
+        }
+    }
+
+    return array_unique( $colores_ids );
+}
+
 function smn_get_published_page_by_slug( $slug ) {
     $pages = get_posts(
         array(

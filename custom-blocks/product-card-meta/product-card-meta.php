@@ -69,21 +69,11 @@ function smn_render_product_card_meta_block( $attributes, $content, $block ) {
     // $post_id === $page_id solo en la ficha del propio producto; en las cards del loop difieren.
     $is_product_single = ( $post_id === $page_id );
 
-    if ( ! $is_product_single && PRODUCTOS_PAGE_ID != $page_id && have_rows( 'colores', $post_id ) && empty( $GLOBALS['smn_rendering_menu_products_card'] ) ) {
+    if ( ! $is_product_single && PRODUCTOS_PAGE_ID != $page_id && empty( $GLOBALS['smn_rendering_menu_products_card'] ) ) {
 
-        $colores_ids = [];
-
-        while ( have_rows( 'colores', $post_id ) ) {
-            the_row();
-            $colores_ids_temp = get_sub_field( 'colores_valores' );
-            if ( is_array( $colores_ids_temp ) ) {
-                $colores_ids = array_merge( $colores_ids, $colores_ids_temp );
-            }
-
-        }
+        $colores_ids = smn_get_product_available_color_ids( $post_id );
 
         if ( ! empty( $colores_ids ) ) {
-            $colores_ids = array_unique( $colores_ids );
             foreach ( $colores_ids as $color_id ) {
                 $hex = get_field( 'color_hexadecimal', $color_id );
                 $all_colors .= sprintf(

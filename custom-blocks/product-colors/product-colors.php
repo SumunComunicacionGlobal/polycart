@@ -3,7 +3,7 @@
  * Render Product colors block.
  *
  * Bloque dinámico sin opciones de editor. Muestra los colores disponibles
- * del producto actual a partir del repetidor ACF "colores".
+ * del producto actual a partir de "colores_disponibles" o del repetidor "colores".
  *
  * @param array    $attributes Block attributes.
  * @param string   $content    Block content.
@@ -19,21 +19,7 @@ function smn_render_product_colors_block( $attributes, $content, $block ) {
         return '';
     }
 
-    if ( ! have_rows( 'colores', $post_id ) ) {
-        return '';
-    }
-
-    $colores_ids = array();
-
-    while ( have_rows( 'colores', $post_id ) ) {
-
-        the_row();
-        $colores_ids_temp = get_sub_field( 'colores_valores' );
-
-        if ( is_array( $colores_ids_temp ) ) {
-            $colores_ids = array_merge( $colores_ids, $colores_ids_temp );
-        }
-    }
+    $colores_ids = smn_get_product_available_color_ids( $post_id );
 
     if ( empty( $colores_ids ) ) {
         return '';
@@ -41,7 +27,7 @@ function smn_render_product_colors_block( $attributes, $content, $block ) {
 
     $items = array();
 
-    foreach ( array_unique( $colores_ids ) as $color_id ) {
+    foreach ( $colores_ids as $color_id ) {
         $hex = get_field( 'color_hexadecimal', $color_id );
 
         if ( ! $hex ) {
