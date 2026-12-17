@@ -42,7 +42,8 @@
     display: none;
 }
 
-.product-image-gallery__slide img {
+.product-image-gallery__slide img,
+.product-image-gallery__slide video {
     display: block;
     width: 100%;
     height: 100%;
@@ -133,6 +134,21 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    pointer-events: none;
+}
+
+.product-image-gallery__thumbnail--video {
+    position: relative;
+}
+
+.product-image-gallery__play-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--wp--preset--color--foreground);
+    background-color: rgb(249 250 252 / 50%);
+    font-size: 24px;
     pointer-events: none;
 }
 

@@ -45,3 +45,7 @@ img.img-white {
     margin-block-start: 0;
     max-width: 45%;
 }
+
+.wp-block-gallery img {
+    border-radius: var(--wp--custom--border-radius--1);
+}

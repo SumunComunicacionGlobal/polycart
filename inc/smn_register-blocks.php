@@ -56,6 +56,41 @@ function smn_register_vista_giratoria_fields() {
     );
 }
 
+add_action( 'acf/include_fields', 'smn_register_product_gallery_video_field' );
+function smn_register_product_gallery_video_field() {
+    if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+        return;
+    }
+
+    acf_add_local_field_group(
+        array(
+            'key'      => 'group_smn_product_gallery_video',
+            'title'    => 'Vídeo de la galería',
+            'fields'   => array(
+                array(
+                    'key'           => 'field_smn_product_gallery_video',
+                    'label'         => 'Vídeo',
+                    'name'          => 'product_gallery_video',
+                    'type'          => 'file',
+                    'instructions'  => 'MP4 o WebM optimizado para web. Se muestra en primer lugar, en bucle y sin sonido. La imagen destacada se usa como portada.',
+                    'return_format' => 'id',
+                    'library'       => 'all',
+                    'mime_types'    => 'mp4,webm',
+                ),
+            ),
+            'location' => array(
+                array(
+                    array(
+                        'param'    => 'post_type',
+                        'operator' => '==',
+                        'value'    => 'product',
+                    ),
+                ),
+            ),
+        )
+    );
+}
+
 add_action( 'acf/include_fields', 'smn_register_feature_product_image_fields' );
 function smn_register_feature_product_image_fields() {
     if ( ! function_exists( 'acf_add_local_field_group' ) ) {

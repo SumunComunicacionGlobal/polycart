@@ -1,18 +1,52 @@
 (function ($) {
     $(function () {
-        if (typeof $.fn.slick !== 'function') return;
-
-        $('.product-image-gallery--carousel').each(function () {
+        $('.product-image-gallery').each(function () {
             const gallery = this;
             const slides = $(gallery).find('.product-image-gallery__slides');
             const main = gallery.querySelector('.product-image-gallery__main');
             const thumbnails = gallery.querySelector('.product-image-gallery__thumbnails');
-            const buttons = Array.from(thumbnails.querySelectorAll('button'));
+            const buttons = thumbnails ? Array.from(thumbnails.querySelectorAll('button')) : [];
             const previous = gallery.querySelector('[data-gallery-prev]');
             const next = gallery.querySelector('[data-gallery-next]');
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const videos = Array.from(gallery.querySelectorAll('video'));
+            let currentIndex = 0;
 
             if (slides.hasClass('slick-initialized')) return;
+
+            function pauseVideos() {
+                videos.forEach(function (video) { video.pause(); });
+            }
+
+            function playActiveVideo() {
+                if (reducedMotion.matches || document.hidden) return;
+                const activeSlide = gallery.querySelectorAll('.product-image-gallery__slide')[currentIndex];
+                const video = activeSlide && activeSlide.querySelector('video');
+                if (!video) return;
+                video.muted = true;
+                video.play().catch(function (error) {
+                    if (error.name !== 'AbortError') {
+                        console.warn('Product gallery video playback failed; use the video controls.', error);
+                    }
+                });
+            }
+
+            if (videos.length) {
+                reducedMotion.addEventListener('change', function () {
+                    if (reducedMotion.matches) pauseVideos();
+                });
+                document.addEventListener('visibilitychange', function () {
+                    if (document.hidden) pauseVideos();
+                });
+                videos.forEach(function (video) {
+                    video.addEventListener('error', function () {
+                        console.error('Product gallery video could not be loaded.', video.error);
+                    });
+                });
+                playActiveVideo();
+            }
+
+            if (!gallery.classList.contains('product-image-gallery--carousel') || typeof $.fn.slick !== 'function') return;
 
             const status = document.createElement('span');
             status.className = 'screen-reader-text';
@@ -54,9 +88,14 @@
                 select(0, false);
                 updateArrows(0);
             });
+            slides.on('beforeChange', function () {
+                pauseVideos();
+            });
             slides.on('afterChange', function (event, slick, index) {
+                currentIndex = index;
                 select(index, true);
                 updateArrows(index);
+                playActiveVideo();
             });
             slides.slick({
                 arrows: false,

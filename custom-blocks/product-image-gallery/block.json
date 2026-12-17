@@ -2,11 +2,11 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "smn/product-image-gallery",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Product image gallery",
   "category": "theme",
   "icon": "format-gallery",
-  "description": "Galeria de imagenes del producto con miniaturas verticales.",
+  "description": "Galeria del producto con video MP4 o WebM opcional en primer lugar y miniaturas verticales.",
   "usesContext": ["postId", "postType"],
   "supports": {
     "html": false,
