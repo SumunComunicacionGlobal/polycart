@@ -45,7 +45,7 @@ function smn_render_product_image_gallery_block( $attributes, $content, $block )
         $poster_id = get_post_thumbnail_id( $post_id );
         $poster_url = $poster_id ? wp_get_attachment_image_url( $poster_id, 'large' ) : false;
         $slides[] = sprintf(
-            '<div class="product-image-gallery__slide"><video class="product-image-gallery__video" controls muted loop playsinline preload="metadata"%1$s aria-label="%2$s"><source src="%3$s" type="%5$s"><a href="%3$s">%4$s</a></video></div>',
+            '<div class="product-image-gallery__slide"><video class="product-image-gallery__video" muted loop playsinline preload="metadata"%1$s aria-label="%2$s"><source src="%3$s" type="%5$s"><a href="%3$s">%4$s</a></video></div>',
             $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : '',
             esc_attr( sprintf( __( 'Video de %s', 'polycart' ), get_the_title( $post_id ) ) ),
             esc_url( $video_url ),

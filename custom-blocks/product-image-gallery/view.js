@@ -26,7 +26,7 @@
                 video.muted = true;
                 video.play().catch(function (error) {
                     if (error.name !== 'AbortError') {
-                        console.warn('Product gallery video playback failed; use the video controls.', error);
+                        console.warn('Product gallery video playback failed.', error);
                     }
                 });
             }
